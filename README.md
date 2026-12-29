@@ -7,8 +7,8 @@ One-page static site. No build step. Open `index.html`, or publish the repo root
 - **Hours:** kept in three places: `script.js`, the table and the structured data in `index.html`.
 
 ## Photos
-There are none yet. No logo or photos were in the repo, and stock photo sites
-could not be reached while building. The design uses colour and type, so there
+There are none yet. No logo or photos were in the repo, and Unsplash and Pexels
+refused automated downloads. The design uses colour and type, so there
 are no Unsplash or Pexels credits to give. To add photos, follow the
 `PHOTO SWAP` comments in `index.html`. Keep each file under 250 KB and set
 `width` and `height` to the file's real size.
