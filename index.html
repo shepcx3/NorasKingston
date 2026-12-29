@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="script.js" defer></script>
   <script type="application/ld+json">
   {
@@ -65,8 +66,8 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="status" id="status">Weekdays 7 am to 3 pm, weekends 9 am to 4 pm</p>
-        <h1 id="hero-title"><span>Good sandwiches.</span> <span>Stay in the car.</span></h1>
+        <p class="status"><span class="dot" id="dot" aria-hidden="true"></span><span id="status">Weekdays 7 am to 3 pm, weekends 9 am to 4 pm</span> <span class="left" id="left"></span></p>
+        <h1 id="hero-title"><span>Good</span> <span>sandwiches.</span> <span class="h1-small">Stay in the car.</span></h1>
         <p class="lede">Schiacciata, croissants and coffee at the drive-through window, in Kingston's west end.</p>
         <p class="actions">
           <a class="btn btn-big" href="https://order.tbdine.com/pickup/44410">Order pickup</a>
@@ -74,32 +75,57 @@
         </p>
       </div>
       <!-- HERO PHOTO: stand-in. To swap, replace images/hero.webp (or change src) and update width, height and alt. -->
-      <figure class="hero-media">
-        <img src="images/hero.webp" width="500" height="750" alt="Mortadella sandwich with soft white cheese on a crusty round bread" fetchpriority="high">
-      </figure>
+      <div class="hero-art">
+        <figure class="window">
+          <img src="images/hero.webp" width="500" height="750" alt="Mortadella sandwich with soft white cheese on a crusty round bread" fetchpriority="high">
+        </figure>
+        <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="98"/>
+          <path id="ring" d="M100 24a76 76 0 1 1-.1 0" fill="none"/>
+          <text><textPath href="#ring" textLength="470">DRIVE-THROUGH · ORDER AHEAD · EAT IN ·</textPath></text>
+          <path class="stamp-n" d="M70 132V68h17l26 36V68h17v64h-17L87 96v36z"/>
+        </svg>
+      </div>
     </section>
 
-    <section class="ways wrap" aria-labelledby="ways-title">
-      <h2 id="ways-title">Three ways to get it</h2>
-      <div class="ways-grid">
-        <div class="way way-main">
+    <div class="band" aria-hidden="true">
+      <p class="row row-a">Prosciutto <i></i> Mortadella <i></i> Salami <i></i> Caprese <i></i> Prosciutto <i></i> Mortadella <i></i> Salami <i></i> Caprese</p>
+      <p class="row row-b">Espresso <i></i> Fresh donuts <i></i> Almond croissants <i></i> Montreal-style bagels <i></i> Soup <i></i> Espresso <i></i> Fresh donuts</p>
+    </div>
+
+    <section class="ways" aria-labelledby="ways-title">
+      <div class="wrap">
+        <h2 id="ways-title">Three ways to get it</h2>
+      </div>
+      <div class="lane" id="lane" aria-hidden="true">
+        <svg class="car" id="car" viewBox="0 0 220 100">
+          <path d="M8 74V52q2-10 16-12l24-4 28-24q6-5 16-5h46q10 0 16 7l22 25 24 5q14 3 14 16v14z" fill="#F3B5AE" stroke="#2F3A1E" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M66 37l20-18q3-2 8-2h19v20zM125 17h13q6 0 10 4l14 16h-37z" fill="#fff" stroke="#2F3A1E" stroke-width="4" stroke-linejoin="round"/>
+          <g fill="#2F3A1E"><circle cx="54" cy="76" r="19"/><circle cx="170" cy="76" r="19"/></g>
+          <g fill="#fff"><circle cx="54" cy="76" r="7"/><circle cx="170" cy="76" r="7"/></g>
+        </svg>
+        <div class="hatch"><span>Pickup</span></div>
+      </div>
+      <div class="wrap ways-grid">
+        <div class="way way-main reveal">
           <h3>Drive through</h3>
           <p>Coffee and lunch from the driver's seat.</p>
         </div>
-        <div class="way">
+        <div class="way way-order reveal">
           <h3>Order ahead</h3>
           <p>Weekday lunch gets busy. Order before you leave and save yourself the wait.</p>
-          <a class="more" href="https://order.tbdine.com/pickup/44410">Start a pickup order</a>
+          <a class="btn" href="https://order.tbdine.com/pickup/44410">Start a pickup order</a>
         </div>
-        <div class="way">
+        <div class="way reveal">
           <h3>Stay and eat</h3>
           <p>There are seats inside and outside.</p>
         </div>
       </div>
     </section>
 
-    <section class="menu wrap" id="menu" aria-labelledby="menu-title">
-      <div class="sheet">
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="sheet reveal">
+        <p class="sheet-head"><span>Nora's Coffee + Sandwiches</span><span>500 Canatara Court</span></p>
         <h2 id="menu-title">The menu</h2>
         <div class="columns">
           <div class="group">
@@ -135,19 +161,29 @@
     </section>
 
     <section class="toast" aria-labelledby="toast-title">
-      <!-- FRENCH TOAST PHOTO: stand-in, not Nora's croissant version. Replace images/french-toast.webp and update alt. -->
-      <figure class="toast-media">
-        <img src="images/french-toast.webp" width="563" height="750" alt="French toast with syrup, cinnamon and fresh strawberries" loading="lazy">
-      </figure>
-      <div class="toast-copy">
-        <h2 id="toast-title">Croissant <br>French toast</h2>
-        <p>A croissant with cream filling, then maple syrup, strawberries, cinnamon whipped cream and&nbsp;pecans.</p>
+      <div class="wrap toast-grid">
+        <h2 id="toast-title">Croissant French toast</h2>
+        <!-- FRENCH TOAST PHOTO: stand-in, not Nora's croissant version. Replace images/french-toast.webp and update alt. -->
+        <figure class="plate reveal">
+          <img src="images/french-toast.webp" width="563" height="750" alt="French toast with syrup, cinnamon and fresh strawberries" loading="lazy">
+        </figure>
+        <ol class="layers" aria-label="What goes into it">
+          <li class="reveal">A croissant</li>
+          <li class="reveal">Cream filling</li>
+          <li class="reveal">Maple syrup</li>
+          <li class="reveal">Strawberries</li>
+          <li class="reveal">Cinnamon whipped cream</li>
+          <li class="reveal">Pecans</li>
+        </ol>
       </div>
     </section>
 
     <section class="story wrap" aria-labelledby="story-title">
-      <h2 id="story-title">Who's Nora?</h2>
-      <p>Nora is the owner's daughter, and the café is named after her. It was started by the people who own Days on Front, a Kingston restaurant.</p>
+      <p class="big-name" aria-hidden="true">Nora</p>
+      <div class="story-text reveal">
+        <h2 id="story-title">Who's Nora?</h2>
+        <p>Nora is the owner's daughter, and the café is named after her. It was started by the people who own Days on Front, a Kingston restaurant.</p>
+      </div>
     </section>
 
     <section class="visit" id="visit" aria-labelledby="visit-title">

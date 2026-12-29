@@ -33,6 +33,12 @@ function update() {
   else text = `Closed now. Opens tomorrow at ${clock(HOURS[(day + 1) % 7][0])}`;
   document.getElementById("status").textContent = text;
 
+  const isOpen = time >= open && time < close;
+  const mins = Math.round((close - time) * 60);
+  document.getElementById("dot").classList.toggle("open", isOpen);
+  document.getElementById("left").textContent = isOpen && mins <= 90
+    ? `(${mins >= 60 ? "1 h " : ""}${mins % 60} min left)` : "";
+
   document.querySelectorAll("tr[data-day]").forEach((row) => {
     const today = Number(row.dataset.day) === day;
     row.classList.toggle("today", today);
@@ -44,3 +50,38 @@ function update() {
 document.getElementById("offer").hidden = !SHOW_OFFER;
 update();
 setInterval(update, 30000);
+
+// Sections fade up as they come into view.
+const seen = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach((el) => seen.observe(el));
+
+// Scrolling moves the car, the name bands and the stamp. Nothing moves on its own,
+// and nothing moves for visitors who ask for reduced motion.
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const lane = document.getElementById("lane");
+const car = document.getElementById("car");
+const band = document.querySelector(".band");
+const stamp = document.querySelector(".stamp");
+
+// 0 when the element enters the bottom of the screen, 1 when it leaves the top.
+function progress(el) {
+  const r = el.getBoundingClientRect();
+  return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+}
+
+function move() {
+  if (still.matches) return;
+  band.style.setProperty("--p", progress(band));
+  const hatch = lane.querySelector(".hatch");
+  const end = hatch.offsetLeft - car.getBoundingClientRect().width * 0.75;
+  const t = Math.min(1, Math.max(0, (progress(lane) - 0.15) / 0.5));
+  car.style.setProperty("--drive", `${t * end}px`);
+  stamp.style.setProperty("--spin", `${scrollY / 4 - 8}deg`);
+}
+addEventListener("scroll", () => requestAnimationFrame(move), { passive: true });
+addEventListener("resize", move);
+move();
