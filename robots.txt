@@ -1,0 +1,3 @@
+# DEMO: blocks all crawlers. Before going live, change "Disallow: /" to "Allow: /".
+User-agent: *
+Disallow: /
