@@ -53,18 +53,9 @@ h1 span { display: block; }
 .status { display: inline-block; padding: .35rem .9rem; border-radius: 999px; background: var(--pistachio); font-weight: 700; }
 .lede { font-size: 1.25rem; max-width: 30ch; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.hero-photo { width: 100%; height: 100%; object-fit: cover; }
-
-/* Type "sandwich": bread, four fillings, bread */
-.stack { display: flex; flex-direction: column; border-left: 2px solid var(--olive); container-type: inline-size; }
-.stack ul { display: flex; flex-direction: column; flex: 1; }
-.stack li { flex: 1; display: flex; align-items: center; padding: .2em 4cqi; min-height: 4.5rem; font: 800 13cqi/1 var(--display); letter-spacing: -.03em; border-top: 2px solid var(--olive); }
-.f1, .f3 { background: var(--pink); }
-.f2 { background: var(--white); justify-content: flex-end; }
-.f3 { justify-content: flex-start; }
-.f4 { background: var(--pistachio); justify-content: flex-end; }
-.bread { padding: 1rem 4cqi; font: 700 1.25rem/1.2 var(--display); background: var(--olive); color: var(--white); }
-.bread-b { text-align: right; }
+.hero-media { position: relative; min-height: clamp(32rem, 80vh, 48rem); border-left: 2px solid var(--olive); }
+.hero-media img, .toast-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-media img { object-position: 50% 70%; }
 
 .ways { padding-block: clamp(4rem, 8vw, 7rem); }
 .ways-grid { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; margin-top: 2.5rem; border-block: 2px solid var(--olive); }
@@ -86,11 +77,11 @@ h1 span { display: block; }
 small { display: block; font: 400 .95rem/1.4 var(--body); letter-spacing: 0; margin-top: .2rem; }
 .sheet-foot { text-align: center; padding-top: 1.5rem; border-top: 8px double var(--olive); }
 
-.toast { background: var(--pink); }
-.toast-photo { width: 100%; height: min(70vh, 40rem); object-fit: cover; }
-.toast .wrap { padding-block: clamp(4rem, 9vw, 8rem); }
-.toast h2 { font-size: clamp(3.25rem, 12vw, 10.5rem); line-height: .9; }
-.toast p { font-size: clamp(1.25rem, 2.2vw, 1.75rem); max-width: 34ch; margin: 2rem 0 0 auto; }
+.toast { display: grid; grid-template-columns: 1fr 1fr; background: var(--pink); }
+.toast-media { position: relative; min-height: 40rem; }
+.toast-copy { align-self: center; container-type: inline-size; min-width: 0; padding: clamp(3rem, 6vw, 6rem) var(--gutter); }
+.toast h2 { font-size: min(16cqi, 7rem); line-height: .92; }
+.toast p { font-size: clamp(1.25rem, 1.8vw, 1.6rem); max-width: 30ch; margin-top: 1.5rem; }
 
 .story { padding-block: clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: start; }
 .story p { font-size: clamp(1.25rem, 2.2vw, 1.65rem); max-width: 36ch; }
@@ -112,9 +103,13 @@ footer { padding: 1.5rem var(--gutter); font-size: .9rem; text-align: center; }
 
 @media (max-width: 900px) {
   .hero, .visit-grid, .story { grid-template-columns: 1fr; }
-  .stack { border-left: 0; border-top: 2px solid var(--olive); }
-  .stack li { font-size: min(13cqi, 5rem); }
+  .hero-media { border-left: 0; border-top: 2px solid var(--olive); min-height: 0; aspect-ratio: 4 / 5; }
+  .toast { grid-template-columns: 1fr; }
+  .toast-media { min-height: 0; aspect-ratio: 4 / 5; }
   .story { gap: 1.25rem; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero-media, .toast-media { aspect-ratio: 1; }
 }
 @media (max-width: 640px) {
   .top { gap: .5rem; }
